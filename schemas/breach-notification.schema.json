@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpdpfoundation.org/schemas/opendpdp/0.1/breach-notification.schema.json",
+  "title": "Breach notification",
+  "description": "Breach notice. Basis: s.8(6); Rule 7(1) intimation to each affected principal without delay; Rule 7(2)(a) Board without delay; Rule 7(2)(b) detailed Board report within 72 hours (or longer if the Board allows in writing). Processor-to-fiduciary stage and 24h target: Proposal (contract).",
+  "type": "object",
+  "properties": {
+    "object": {
+      "const": "breach_notification"
+    },
+    "opendpdp_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "breach_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "reported_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "party_id",
+        "role"
+      ],
+      "properties": {
+        "party_id": {
+          "$ref": "common.schema.json#/$defs/party_id"
+        },
+        "role": {
+          "enum": [
+            "fiduciary",
+            "processor",
+            "sub_processor"
+          ]
+        }
+      }
+    },
+    "fiduciary_id": {
+      "$ref": "common.schema.json#/$defs/party_id"
+    },
+    "became_aware_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "stage": {
+      "enum": [
+        "processor_to_fiduciary",
+        "principal_intimation",
+        "board_initial",
+        "board_detailed_72h"
+      ]
+    },
+    "board_due_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "description": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nature",
+        "extent",
+        "timing"
+      ],
+      "properties": {
+        "nature": {
+          "type": "string"
+        },
+        "extent": {
+          "type": "string"
+        },
+        "timing": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "likely_impact": {
+          "type": "string"
+        }
+      }
+    },
+    "consequences_for_principals": {
+      "type": "string"
+    },
+    "safety_measures_for_principals": {
+      "type": "string"
+    },
+    "facts_and_reasons": {
+      "type": "string"
+    },
+    "mitigation": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "person_responsible_findings": {
+      "type": "string"
+    },
+    "remedial_measures": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "principal_intimation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sent"
+      ],
+      "properties": {
+        "sent": {
+          "type": "boolean"
+        },
+        "sent_at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "channel": {
+          "type": "string"
+        }
+      }
+    },
+    "contact": {
+      "$ref": "common.schema.json#/$defs/contact"
+    }
+  },
+  "required": [
+    "object",
+    "breach_id",
+    "reported_by",
+    "fiduciary_id",
+    "became_aware_at",
+    "stage",
+    "description"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "board_detailed_72h"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "board_due_at",
+          "facts_and_reasons",
+          "mitigation",
+          "remedial_measures",
+          "principal_intimation"
+        ]
+      }
+    }
+  ]
+}

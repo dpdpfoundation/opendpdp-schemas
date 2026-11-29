@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpdpfoundation.org/schemas/opendpdp/0.1/status-callback.schema.json",
+  "title": "Status callback",
+  "description": "POST to a registered status_callback_url on every status change. Signed with OpenDPDP-Signature by the processor. Proposal.",
+  "type": "object",
+  "properties": {
+    "request_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "status": {
+      "$ref": "common.schema.json#/$defs/drpp_status"
+    },
+    "previous_status": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/drpp_status"
+        }
+      ]
+    },
+    "at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "reason": {
+      "$ref": "common.schema.json#/$defs/denial_reason"
+    },
+    "processing_details": {
+      "type": "string"
+    },
+    "receipt_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "receipt_url": {
+      "$ref": "common.schema.json#/$defs/url"
+    },
+    "cascade": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/cascade_entry"
+      }
+    },
+    "delivery_attempt": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "request_id",
+    "status",
+    "previous_status",
+    "at"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "denied"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reason"
+        ]
+      }
+    }
+  ]
+}

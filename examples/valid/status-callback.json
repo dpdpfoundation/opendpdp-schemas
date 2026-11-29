@@ -1,0 +1,17 @@
+{
+  "request_id": "drpp_7f1c2b9e",
+  "status": "partially_completed",
+  "previous_status": "in_progress",
+  "at": "2027-06-14T16:05:00+05:30",
+  "reason": "legal_retention",
+  "processing_details": "Delivery logs kept for 1 year under r.8(3); contacts erased.",
+  "receipt_id": "rcpt_7f1c2b9e_smsco",
+  "receipt_url": "https://smsco.example/opendpdp/v0/receipts/rcpt_7f1c2b9e_smsco",
+  "cascade": [
+    {
+      "party_id": "sp:cloudhost.example",
+      "status": "completed"
+    }
+  ],
+  "delivery_attempt": 1
+}

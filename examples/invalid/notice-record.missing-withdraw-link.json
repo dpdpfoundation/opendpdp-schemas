@@ -1,0 +1,40 @@
+{
+  "object": "notice_record",
+  "opendpdp_version": "0.1",
+  "notice_id": "nt_retail_2027_05_v3",
+  "version": 3,
+  "language": "en",
+  "other_languages": [
+    "hi",
+    "ta"
+  ],
+  "items": [
+    {
+      "purpose_id": "pp_order_fulfilment",
+      "purpose_text": "Deliver the products you order",
+      "personal_data": [
+        "name",
+        "email",
+        "delivery_address"
+      ],
+      "goods_or_services": "Online orders and delivery"
+    },
+    {
+      "purpose_id": "pp_marketing_sms",
+      "purpose_text": "Send offers by SMS",
+      "personal_data": [
+        "mobile",
+        "purchase_history"
+      ],
+      "goods_or_services": "Promotional messages"
+    }
+  ],
+  "rights_link": "https://acme-retail.example/privacy/rights",
+  "board_complaint_info": "https://acme-retail.example/privacy/complain-to-board",
+  "contact": {
+    "role": "DPO",
+    "email": "dpo@acme-retail.example"
+  },
+  "published_at": "2027-05-01T00:00:00+05:30",
+  "hash": "sha256:baea825811f132cc900a1b750d8ae0810749dcf905e9dfb71cda02e4dbd3a371"
+}

@@ -1,0 +1,30 @@
+{
+  "object": "processing_record",
+  "opendpdp_version": "0.1",
+  "record_id": "proc_rec_sms_01",
+  "purpose_id": "pp_marketing_sms",
+  "system": {
+    "system_id": "sys_sms_gateway",
+    "name": "SMS gateway",
+    "location": "IN"
+  },
+  "data_categories": [
+    "mobile",
+    "purchase_history"
+  ],
+  "shared_with": [
+    {
+      "party_id": "dp:smsco.example",
+      "role": "processor",
+      "data_shared": [
+        "mobile"
+      ],
+      "contract_ref": "dpa_smsco_2027"
+    }
+  ],
+  "retention": {
+    "logs_days": 365,
+    "basis": "DPDP Rules 2025 r.6(1)(e), r.8(3)"
+  },
+  "updated_at": "2027-05-20T12:00:00+05:30"
+}

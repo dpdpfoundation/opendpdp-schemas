@@ -1,0 +1,26 @@
+{
+  "object": "purpose",
+  "opendpdp_version": "0.1",
+  "purpose_id": "pp_marketing_sms",
+  "name": "Send offers by SMS",
+  "legal_ground": "consent",
+  "data_categories": [
+    "mobile",
+    "purchase_history"
+  ],
+  "default_validity_days": 365,
+  "retention_rule": {
+    "after_purpose_ends": "erase",
+    "legal_hold_refs": []
+  },
+  "systems": [
+    "sys_crm",
+    "sys_sms_gateway"
+  ],
+  "processors": [
+    "dp:smsco.example"
+  ],
+  "children_allowed": false,
+  "owner": "Marketing",
+  "version": 2
+}

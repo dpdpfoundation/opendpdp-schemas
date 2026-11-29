@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpdpfoundation.org/schemas/opendpdp/0.1/discovery.schema.json",
+  "title": "Discovery document",
+  "description": "Served at GET /.well-known/opendpdp.json. Proposal.",
+  "type": "object",
+  "properties": {
+    "opendpdp_versions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "party_id": {
+      "$ref": "common.schema.json#/$defs/party_id"
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "processor",
+          "sub_processor",
+          "fiduciary",
+          "consent_manager"
+        ]
+      }
+    },
+    "conformance_level": {
+      "enum": [
+        1,
+        2,
+        3
+      ]
+    },
+    "api_base": {
+      "$ref": "common.schema.json#/$defs/url"
+    },
+    "auth": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "mtls",
+          "oauth2_client_credentials",
+          "bearer_dev_only"
+        ]
+      }
+    },
+    "token_url": {
+      "$ref": "common.schema.json#/$defs/url"
+    },
+    "jwks_uri": {
+      "$ref": "common.schema.json#/$defs/url"
+    },
+    "signing_algs": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "EdDSA",
+          "ES256"
+        ]
+      }
+    },
+    "supported_request_types": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "common.schema.json#/$defs/drpp_request_type"
+      }
+    },
+    "supported_identities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "format"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "format": {
+            "enum": [
+              "raw",
+              "sha256"
+            ]
+          }
+        }
+      }
+    },
+    "sla_profile": {
+      "type": "string"
+    },
+    "manual_channel": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "portal_url": {
+          "$ref": "common.schema.json#/$defs/url"
+        }
+      }
+    }
+  },
+  "required": [
+    "opendpdp_versions",
+    "party_id",
+    "roles",
+    "conformance_level",
+    "jwks_uri",
+    "supported_request_types"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "conformance_level": {
+            "enum": [
+              2,
+              3
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "api_base",
+          "auth"
+        ]
+      }
+    }
+  ]
+}

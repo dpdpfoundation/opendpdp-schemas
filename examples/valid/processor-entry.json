@@ -1,0 +1,30 @@
+{
+  "object": "processor_entry",
+  "opendpdp_version": "0.1",
+  "party_id": "dp:smsco.example",
+  "legal_name": "SMSCo Sample Private Limited",
+  "role": "processor",
+  "parent_party_id": null,
+  "conformance_level": 2,
+  "discovery_url": "https://smsco.example/.well-known/opendpdp.json",
+  "manual_channel": {
+    "email": "privacy-requests@smsco.example"
+  },
+  "contract": {
+    "dpa_ref": "dpa_smsco_2027",
+    "signed_at": "2027-04-02",
+    "clause_pack": "opendpdp-dpa/0.1"
+  },
+  "sub_processors": [
+    {
+      "party_id": "sp:cloudhost.example",
+      "approved": true,
+      "location": "IN"
+    }
+  ],
+  "callback_urls": [
+    "https://dsr.acme-retail.example/opendpdp/callbacks"
+  ],
+  "sla_profile": "opendpdp-default/0.1",
+  "status": "active"
+}

@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpdpfoundation.org/schemas/opendpdp/0.1/principal-record.schema.json",
+  "title": "Principal record",
+  "description": "A data principal as known to one fiduciary. Messages use principal_ref instead of raw identifiers. Basis: Rule 14(1)(b), 14(5) (identifiers); s.9(1), Rules 10-11 (guardian); s.14, Rule 14(4) (nominees). Field names: Proposal.",
+  "type": "object",
+  "properties": {
+    "object": {
+      "const": "principal_record"
+    },
+    "opendpdp_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "principal_ref": {
+      "$ref": "common.schema.json#/$defs/principal_ref"
+    },
+    "fiduciary_id": {
+      "$ref": "common.schema.json#/$defs/party_id"
+    },
+    "identifiers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "common.schema.json#/$defs/identity"
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level"
+      ],
+      "properties": {
+        "level": {
+          "$ref": "common.schema.json#/$defs/verification_level"
+        },
+        "verified_at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        }
+      }
+    },
+    "is_child": {
+      "type": "boolean"
+    },
+    "guardian": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "guardian_ref",
+            "kind",
+            "verified"
+          ],
+          "properties": {
+            "guardian_ref": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "parent",
+                "lawful_guardian"
+              ]
+            },
+            "verified": {
+              "type": "boolean"
+            },
+            "verification_basis": {
+              "enum": [
+                "rule_10_1_a",
+                "rule_10_1_b_i",
+                "rule_10_1_b_ii_token",
+                "rule_11_court_or_authority"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "nominees": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "nominee_ref"
+        ],
+        "properties": {
+          "nominee_ref": {
+            "type": "string"
+          },
+          "relationship": {
+            "type": "string"
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "consent_manager_links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cm_id"
+        ],
+        "properties": {
+          "cm_id": {
+            "$ref": "common.schema.json#/$defs/party_id"
+          },
+          "cm_handle": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    }
+  },
+  "required": [
+    "object",
+    "principal_ref",
+    "fiduciary_id",
+    "identifiers",
+    "created_at"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "is_child": {
+            "const": true
+          }
+        },
+        "required": [
+          "is_child"
+        ]
+      },
+      "then": {
+        "required": [
+          "guardian"
+        ],
+        "properties": {
+          "guardian": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  ]
+}

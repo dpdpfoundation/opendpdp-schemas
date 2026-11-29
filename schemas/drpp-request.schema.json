@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpdpfoundation.org/schemas/opendpdp/0.1/drpp-request.schema.json",
+  "title": "DRPP request",
+  "description": "Request from a fiduciary (or a parent processor) to a processor. Serves s.6(6), s.8(7)(b), s.12; Rule 8(3) for holds. Sent with header OpenDPDP-Signature (detached JWS over canonical JSON of this body). Proposal.",
+  "type": "object",
+  "properties": {
+    "opendpdp_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "request_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "parent_request_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "fiduciary_id": {
+      "$ref": "common.schema.json#/$defs/party_id"
+    },
+    "processor_id": {
+      "$ref": "common.schema.json#/$defs/party_id"
+    },
+    "sender_id": {
+      "$ref": "common.schema.json#/$defs/party_id"
+    },
+    "issued_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "expires_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "deadline_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "type": {
+      "$ref": "common.schema.json#/$defs/drpp_request_type"
+    },
+    "legal_basis": {
+      "$ref": "common.schema.json#/$defs/citation"
+    },
+    "subject_identities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "common.schema.json#/$defs/identity"
+      }
+    },
+    "principal_ref": {
+      "$ref": "common.schema.json#/$defs/principal_ref"
+    },
+    "scope": {
+      "$ref": "common.schema.json#/$defs/scope"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "changes"
+      ],
+      "properties": {
+        "changes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "field",
+              "op"
+            ],
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "op": {
+                "enum": [
+                  "set",
+                  "unset"
+                ]
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "integer",
+                  "boolean"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "consent_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artefact_id",
+        "status"
+      ],
+      "properties": {
+        "artefact_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "withdrawn",
+            "expired"
+          ]
+        },
+        "withdrawn_at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        }
+      }
+    },
+    "then": {
+      "enum": [
+        "stop_only",
+        "erase_unless_retention_required"
+      ]
+    },
+    "retention": {
+      "$ref": "common.schema.json#/$defs/retention"
+    },
+    "hold_ref": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "cascade": {
+      "type": "boolean",
+      "default": true
+    },
+    "status_callback_urls": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/url"
+      },
+      "maxItems": 3
+    }
+  },
+  "required": [
+    "opendpdp_version",
+    "request_id",
+    "fiduciary_id",
+    "processor_id",
+    "issued_at",
+    "expires_at",
+    "type",
+    "legal_basis",
+    "subject_identities"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "correction",
+              "completion",
+              "update"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "payload"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "consent_withdrawal_cease"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "scope",
+          "then"
+        ],
+        "properties": {
+          "scope": {
+            "required": [
+              "purposes"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "retention_hold"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "retention"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "retention_release"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "hold_ref"
+        ]
+      }
+    }
+  ]
+}

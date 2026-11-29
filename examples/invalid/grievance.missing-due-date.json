@@ -1,0 +1,18 @@
+{
+  "object": "grievance",
+  "opendpdp_version": "0.1",
+  "grievance_id": "gr_01J9ZK0Q11",
+  "against": {
+    "party_type": "fiduciary",
+    "party_id": "df:acme-retail.example"
+  },
+  "principal_ref": "pr_01J9Z6Q8T4K2",
+  "category": "rights_request_not_completed",
+  "linked_request_id": "rr_01J9ZB4C2N",
+  "description": "My data is still with your SMS vendor.",
+  "received_at": "2027-07-15T11:00:00+05:30",
+  "internal_target_at": "2027-07-30T11:00:00+05:30",
+  "status": "under_review",
+  "resolution": null,
+  "board_escalation_info_shown": true
+}

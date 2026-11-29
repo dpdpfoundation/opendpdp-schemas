@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpdpfoundation.org/schemas/opendpdp/0.1/rights-request.schema.json",
+  "title": "Rights request",
+  "description": "A request made by a principal (or nominee/guardian) to the fiduciary. Basis: s.11, s.12, s.6(4), s.14; Rule 14; Rule 9 (contact in every response). Field names, statuses and due dates: Proposal.",
+  "type": "object",
+  "properties": {
+    "object": {
+      "const": "rights_request"
+    },
+    "opendpdp_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "request_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "fiduciary_id": {
+      "$ref": "common.schema.json#/$defs/party_id"
+    },
+    "principal_ref": {
+      "$ref": "common.schema.json#/$defs/principal_ref"
+    },
+    "requested_by": {
+      "$ref": "common.schema.json#/$defs/requested_by"
+    },
+    "type": {
+      "enum": [
+        "access_summary",
+        "correction",
+        "completion",
+        "update",
+        "erasure",
+        "consent_withdrawal",
+        "nomination"
+      ]
+    },
+    "legal_basis": {
+      "$ref": "common.schema.json#/$defs/citation"
+    },
+    "scope": {
+      "$ref": "common.schema.json#/$defs/scope"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level"
+      ],
+      "properties": {
+        "level": {
+          "$ref": "common.schema.json#/$defs/verification_level"
+        },
+        "verified_at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        }
+      }
+    },
+    "channel": {
+      "enum": [
+        "web_form",
+        "app",
+        "email",
+        "consent_manager",
+        "call_centre",
+        "in_person"
+      ]
+    },
+    "received_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "target_due_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "status": {
+      "enum": [
+        "received",
+        "verifying",
+        "in_progress",
+        "completed",
+        "partially_completed",
+        "denied",
+        "cancelled"
+      ]
+    },
+    "propagations": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      }
+    },
+    "contact_shown": {
+      "$ref": "common.schema.json#/$defs/contact"
+    }
+  },
+  "required": [
+    "object",
+    "request_id",
+    "fiduciary_id",
+    "principal_ref",
+    "requested_by",
+    "type",
+    "legal_basis",
+    "channel",
+    "received_at",
+    "status"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "requested_by": {
+            "properties": {
+              "role": {
+                "enum": [
+                  "nominee",
+                  "guardian"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "verification"
+        ],
+        "properties": {
+          "verification": {
+            "properties": {
+              "level": {
+                "const": "L3_guardian_or_nominee"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

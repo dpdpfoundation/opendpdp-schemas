@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpdpfoundation.org/schemas/opendpdp/0.1/notice-record.schema.json",
+  "title": "Notice record",
+  "description": "A versioned, hashed notice. Basis: s.5(1), Rule 3 (itemised data, purposes, links to withdraw, exercise rights, complain to the Board); Rule 9 (contact). Language option under s.5(3) is flagged To verify.",
+  "type": "object",
+  "properties": {
+    "object": {
+      "const": "notice_record"
+    },
+    "opendpdp_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "notice_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "language": {
+      "type": "string",
+      "minLength": 2
+    },
+    "other_languages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "purpose_id",
+          "purpose_text",
+          "personal_data"
+        ],
+        "properties": {
+          "purpose_id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "purpose_text": {
+            "type": "string",
+            "minLength": 3
+          },
+          "personal_data": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "goods_or_services": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "withdraw_link": {
+      "$ref": "common.schema.json#/$defs/url"
+    },
+    "rights_link": {
+      "$ref": "common.schema.json#/$defs/url"
+    },
+    "board_complaint_info": {
+      "$ref": "common.schema.json#/$defs/url"
+    },
+    "contact": {
+      "$ref": "common.schema.json#/$defs/contact"
+    },
+    "published_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "hash": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    }
+  },
+  "required": [
+    "object",
+    "notice_id",
+    "version",
+    "language",
+    "items",
+    "withdraw_link",
+    "rights_link",
+    "board_complaint_info",
+    "published_at"
+  ],
+  "additionalProperties": false
+}

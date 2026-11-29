@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpdpfoundation.org/schemas/opendpdp/0.1/purpose.schema.json",
+  "title": "Purpose",
+  "description": "Entry in the purpose registry. Basis for retention: s.8(7)-(8), Rule 8. Field names: Proposal.",
+  "type": "object",
+  "properties": {
+    "object": {
+      "const": "purpose"
+    },
+    "opendpdp_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "purpose_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3
+    },
+    "legal_ground": {
+      "enum": [
+        "consent",
+        "legitimate_use_s7"
+      ]
+    },
+    "data_categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "default_validity_days": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "retention_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "after_purpose_ends"
+      ],
+      "properties": {
+        "after_purpose_ends": {
+          "enum": [
+            "erase",
+            "anonymise",
+            "retain_for_law"
+          ]
+        },
+        "legal_hold_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/citation"
+          }
+        }
+      }
+    },
+    "systems": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "processors": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/party_id"
+      }
+    },
+    "children_allowed": {
+      "type": "boolean"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "object",
+    "purpose_id",
+    "name",
+    "legal_ground",
+    "data_categories",
+    "retention_rule",
+    "version"
+  ],
+  "additionalProperties": false
+}

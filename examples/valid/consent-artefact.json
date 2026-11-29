@@ -1,0 +1,43 @@
+{
+  "object": "consent_artefact",
+  "opendpdp_version": "0.1",
+  "artefact_id": "ca_01J9Z7A2M0",
+  "artefact_version": 1,
+  "schema": "opendpdp/consent/0.1 (aligned to ISO/IEC TS 27560)",
+  "principal_ref": "pr_01J9Z6Q8T4K2",
+  "given_by": {
+    "role": "self"
+  },
+  "fiduciary_id": "df:acme-retail.example",
+  "notice_id": "nt_retail_2027_05_v3",
+  "notice_hash": "sha256:baea825811f132cc900a1b750d8ae0810749dcf905e9dfb71cda02e4dbd3a371",
+  "purposes": [
+    {
+      "purpose_id": "pp_marketing_sms",
+      "personal_data": [
+        "mobile",
+        "purchase_history"
+      ],
+      "status": "given",
+      "valid_until": "2028-05-14T00:00:00+05:30"
+    }
+  ],
+  "processors": [
+    "dp:smsco.example"
+  ],
+  "collection": {
+    "channel": "consent_manager",
+    "cm_id": "cm:sample-cm.example",
+    "method": "explicit_click"
+  },
+  "status": "given",
+  "status_history": [
+    {
+      "status": "given",
+      "at": "2027-05-14T09:01:40+05:30",
+      "source": "cm:sample-cm.example"
+    }
+  ],
+  "created_at": "2027-05-14T09:01:40+05:30",
+  "signature": "eyJhbGciOiJFZERTQSIsImtpZCI6InJmYzgwMzctdGVzdC1rZXkifQ..C5v6nDtujJX2SSCbMeoVW1_PAKIM-Bom2nKph-MyphzNTaUJ-oVWtnlOdFWZ7kbODM8kK-6X9ILgdJU99oQXAQ"
+}

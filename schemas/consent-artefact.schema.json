@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpdpfoundation.org/schemas/opendpdp/0.1/consent-artefact.schema.json",
+  "title": "Consent artefact",
+  "description": "One consent event, purpose-level, aligned to ISO/IEC TS 27560. Versioned; old versions are kept. Basis: s.6(1), s.6(4), s.6(6), s.6(10); Rule 4 First Schedule Part B item 3. Field names: Proposal.",
+  "type": "object",
+  "properties": {
+    "object": {
+      "const": "consent_artefact"
+    },
+    "opendpdp_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "artefact_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "artefact_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "schema": {
+      "type": "string"
+    },
+    "principal_ref": {
+      "$ref": "common.schema.json#/$defs/principal_ref"
+    },
+    "given_by": {
+      "$ref": "common.schema.json#/$defs/requested_by"
+    },
+    "fiduciary_id": {
+      "$ref": "common.schema.json#/$defs/party_id"
+    },
+    "notice_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "notice_hash": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "purposes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "purpose_id",
+          "personal_data",
+          "status"
+        ],
+        "properties": {
+          "purpose_id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "personal_data": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "enum": [
+              "requested",
+              "given",
+              "denied",
+              "withdrawn",
+              "expired"
+            ]
+          },
+          "valid_until": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          }
+        }
+      }
+    },
+    "processors": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/party_id"
+      }
+    },
+    "collection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "channel"
+      ],
+      "properties": {
+        "channel": {
+          "enum": [
+            "web",
+            "app",
+            "consent_manager",
+            "assisted",
+            "paper"
+          ]
+        },
+        "cm_id": {
+          "$ref": "common.schema.json#/$defs/party_id"
+        },
+        "method": {
+          "enum": [
+            "explicit_click",
+            "otp_confirm",
+            "signature",
+            "verbal_recorded"
+          ]
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "requested",
+        "given",
+        "denied",
+        "withdrawn",
+        "expired"
+      ]
+    },
+    "status_history": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "at"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "requested",
+              "given",
+              "denied",
+              "withdrawn",
+              "expired"
+            ]
+          },
+          "at": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "signature": {
+      "$ref": "common.schema.json#/$defs/jws_detached"
+    }
+  },
+  "required": [
+    "object",
+    "artefact_id",
+    "artefact_version",
+    "principal_ref",
+    "fiduciary_id",
+    "notice_id",
+    "purposes",
+    "collection",
+    "status",
+    "status_history",
+    "created_at"
+  ],
+  "additionalProperties": false
+}

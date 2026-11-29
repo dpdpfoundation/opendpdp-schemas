@@ -1,0 +1,20 @@
+{
+  "object": "audit_event",
+  "opendpdp_version": "0.1",
+  "event_id": "ev_01J9ZC9XYZ",
+  "at": "2027-06-14T16:05:00+05:30",
+  "actor": {
+    "party_id": "dp:smsco.example",
+    "kind": "system"
+  },
+  "action": "drpp.status_changed",
+  "subject": {
+    "request_id": "drpp_7f1c2b9e",
+    "principal_ref": "pr_01J9Z6Q8T4K2"
+  },
+  "before": "in_progress",
+  "after": "partially_completed",
+  "payload_hash": "sha256:eee57820203860ea469843dfba7bbb970021cae59fcc6e99056937bdec33fd02",
+  "retain_until": "2028-06-14",
+  "event_hash": "sha256:9c80daa4926966bb5a4925b70713ce80591d9aeecf263d754c3dc80fc9b401a1"
+}

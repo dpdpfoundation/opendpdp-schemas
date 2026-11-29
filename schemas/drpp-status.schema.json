@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpdpfoundation.org/schemas/opendpdp/0.1/drpp-status.schema.json",
+  "title": "DRPP request status",
+  "description": "Response to POST /requests (201), GET /requests/{id} and DELETE /requests/{id}. Signed with OpenDPDP-Signature. Proposal.",
+  "type": "object",
+  "properties": {
+    "request_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "status": {
+      "$ref": "common.schema.json#/$defs/drpp_status"
+    },
+    "reason": {
+      "$ref": "common.schema.json#/$defs/denial_reason"
+    },
+    "received_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "updated_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "expected_by": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "processing_details": {
+      "type": "string"
+    },
+    "receipt_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "receipt_url": {
+      "$ref": "common.schema.json#/$defs/url"
+    },
+    "duplicate_of": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/result"
+      }
+    },
+    "cascade": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/cascade_entry"
+      }
+    }
+  },
+  "required": [
+    "request_id",
+    "status"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "denied"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reason"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "completed",
+              "partially_completed"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "receipt_id"
+        ]
+      }
+    }
+  ]
+}

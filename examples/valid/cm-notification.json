@@ -1,0 +1,14 @@
+{
+  "notification_id": "cn_00077",
+  "cm_id": "cm:sample-cm.example",
+  "sender_id": "cm:sample-cm.example",
+  "event": "consent.withdrawn",
+  "artefact_id": "ca_01J9Z7A2M0",
+  "artefact_version": 2,
+  "principal_ref": "pr_01J9Z6Q8T4K2",
+  "purposes": [
+    "pp_marketing_sms"
+  ],
+  "at": "2027-06-01T08:10:00+05:30",
+  "sequence": 1042
+}

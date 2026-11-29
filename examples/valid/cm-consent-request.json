@@ -1,0 +1,21 @@
+{
+  "consent_request_id": "cr_01JA0",
+  "fiduciary_id": "df:acme-retail.example",
+  "cm_handle": "u0001@sample-cm.example",
+  "notice": {
+    "notice_id": "nt_retail_2027_05_v3",
+    "notice_hash": "sha256:baea825811f132cc900a1b750d8ae0810749dcf905e9dfb71cda02e4dbd3a371",
+    "notice_url": "https://acme-retail.example/notices/nt_retail_2027_05_v3"
+  },
+  "purposes": [
+    {
+      "purpose_id": "pp_marketing_sms",
+      "personal_data": [
+        "mobile",
+        "purchase_history"
+      ],
+      "valid_until": "2028-05-14T00:00:00+05:30"
+    }
+  ],
+  "notify_url": "https://acme-retail.example/opendpdp-cm/notifications"
+}

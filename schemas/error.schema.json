@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpdpfoundation.org/schemas/opendpdp/0.1/error.schema.json",
+  "title": "Error",
+  "description": "Error body for 4xx/5xx responses. fatal=true means the request will not be processed and should not be retried unchanged (pattern from DRP). Proposal.",
+  "type": "object",
+  "properties": {
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_signature",
+            "invalid_request",
+            "wrong_recipient",
+            "callback_not_registered",
+            "unauthorized",
+            "not_found",
+            "conflict",
+            "not_final",
+            "rate_limited",
+            "internal"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "fatal": {
+          "type": "boolean"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "error"
+  ],
+  "additionalProperties": false
+}

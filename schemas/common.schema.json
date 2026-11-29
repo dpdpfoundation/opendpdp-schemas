@@ -1,0 +1,343 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpdpfoundation.org/schemas/opendpdp/0.1/common.schema.json",
+  "title": "OpenDPDP common definitions",
+  "description": "Shared types for OpenDPDP v0.1 (Proposal). Field names are proposals, not law.",
+  "$defs": {
+    "version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$",
+      "description": "ISO 8601 / RFC 3339 with an explicit offset."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*_[A-Za-z0-9_.-]{2,}$",
+      "description": "Opaque id with a short type prefix, e.g. rr_01J9ZB4C2N."
+    },
+    "party_id": {
+      "type": "string",
+      "pattern": "^(df|dp|sp|cm|bd):[a-z0-9][a-z0-9.-]*$",
+      "description": "df fiduciary, dp processor, sp sub-processor, cm consent manager, bd Board."
+    },
+    "principal_ref": {
+      "type": "string",
+      "pattern": "^pr_[A-Za-z0-9_-]{4,}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^(sha256:)?[a-f0-9]{64}$"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "https_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "citation": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Legal citation, e.g. 'DPDP Rules 2025 r.8(3)'."
+    },
+    "jws_detached": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+\\.\\.[A-Za-z0-9_-]+$",
+      "description": "Detached JWS '<protected>..<signature>' over canonical JSON."
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "format",
+        "value"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "email",
+            "mobile",
+            "customer_id",
+            "account_id",
+            "device_id",
+            "other"
+          ]
+        },
+        "format": {
+          "enum": [
+            "raw",
+            "sha256"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "if": {
+        "properties": {
+          "format": {
+            "const": "sha256"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "DPO",
+            "contact_person",
+            "grievance_officer"
+          ]
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "url": {
+          "$ref": "#/$defs/url"
+        }
+      }
+    },
+    "verification_level": {
+      "enum": [
+        "L0_session",
+        "L1_otp",
+        "L2_document",
+        "L3_guardian_or_nominee"
+      ]
+    },
+    "drpp_request_type": {
+      "enum": [
+        "erasure",
+        "correction",
+        "completion",
+        "update",
+        "consent_withdrawal_cease",
+        "purpose_expiry_erasure",
+        "access_inventory",
+        "retention_hold",
+        "retention_release"
+      ]
+    },
+    "drpp_status": {
+      "enum": [
+        "received",
+        "in_progress",
+        "needs_info",
+        "completed",
+        "partially_completed",
+        "denied",
+        "cancelled",
+        "expired"
+      ]
+    },
+    "denial_reason": {
+      "enum": [
+        "legal_retention",
+        "no_match",
+        "insufficient_identity",
+        "not_processor_data",
+        "outside_scope",
+        "duplicate",
+        "invalid_signature",
+        "other"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "purposes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "data_categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "systems": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "retention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "citation",
+        "retain_until"
+      ],
+      "properties": {
+        "citation": {
+          "$ref": "#/$defs/citation"
+        },
+        "retain_until": {
+          "$ref": "#/$defs/date"
+        }
+      }
+    },
+    "requested_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "self",
+            "nominee",
+            "guardian",
+            "consent_manager"
+          ]
+        },
+        "ref": {
+          "type": "string"
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system",
+        "action"
+      ],
+      "properties": {
+        "system": {
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "erased",
+            "anonymised",
+            "corrected",
+            "completed",
+            "updated",
+            "ceased",
+            "held",
+            "released",
+            "reported",
+            "denied"
+          ]
+        },
+        "method": {
+          "enum": [
+            "hard_delete",
+            "anonymisation",
+            "crypto_erasure",
+            "field_update",
+            "processing_stopped",
+            "hold_set",
+            "hold_released",
+            "inventory"
+          ]
+        },
+        "records": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "data_categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reason": {
+          "$ref": "#/$defs/denial_reason"
+        },
+        "citation": {
+          "$ref": "#/$defs/citation"
+        },
+        "retain_until": {
+          "$ref": "#/$defs/date"
+        }
+      },
+      "if": {
+        "properties": {
+          "reason": {
+            "const": "legal_retention"
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      },
+      "then": {
+        "required": [
+          "citation",
+          "retain_until"
+        ]
+      }
+    },
+    "cascade_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "party_id",
+        "status"
+      ],
+      "properties": {
+        "party_id": {
+          "$ref": "#/$defs/party_id"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/drpp_status"
+            },
+            {
+              "const": "unknown"
+            }
+          ]
+        },
+        "receipt_id": {
+          "$ref": "#/$defs/id"
+        },
+        "request_id": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    }
+  }
+}

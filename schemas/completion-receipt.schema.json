@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpdpfoundation.org/schemas/opendpdp/0.1/completion-receipt.schema.json",
+  "title": "Completion receipt",
+  "description": "Signed proof a processor returns. signature = detached JWS over the canonical JSON of the receipt without the signature field. Modelled on ADGM SCC cl. 10.4 (certify deletion). Proposal.",
+  "type": "object",
+  "properties": {
+    "object": {
+      "const": "completion_receipt"
+    },
+    "opendpdp_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "receipt_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "request_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "request_hash": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "issuer": {
+      "$ref": "common.schema.json#/$defs/party_id"
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "partially_completed",
+        "denied"
+      ]
+    },
+    "completed_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/result"
+      }
+    },
+    "backups": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "expire_by_rotation",
+            "purged",
+            "not_applicable"
+          ]
+        },
+        "purge_by": {
+          "$ref": "common.schema.json#/$defs/date"
+        }
+      }
+    },
+    "sub_processors": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/cascade_entry"
+      }
+    },
+    "supersedes_receipt_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "signature": {
+      "$ref": "common.schema.json#/$defs/jws_detached"
+    }
+  },
+  "required": [
+    "object",
+    "receipt_id",
+    "request_id",
+    "issuer",
+    "status",
+    "completed_at",
+    "results",
+    "signature"
+  ],
+  "additionalProperties": false
+}

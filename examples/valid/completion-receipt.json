@@ -1,0 +1,37 @@
+{
+  "object": "completion_receipt",
+  "opendpdp_version": "0.1",
+  "receipt_id": "rcpt_7f1c2b9e_smsco",
+  "request_id": "drpp_7f1c2b9e",
+  "request_hash": "sha256:0b48b4c7dda0116a6ffd92a261964778ab2050e9584e6c8392531d54a669772d",
+  "issuer": "dp:smsco.example",
+  "status": "partially_completed",
+  "completed_at": "2027-06-14T16:05:00+05:30",
+  "results": [
+    {
+      "system": "sms_contacts",
+      "action": "erased",
+      "method": "hard_delete",
+      "records": 1
+    },
+    {
+      "system": "delivery_logs",
+      "action": "denied",
+      "reason": "legal_retention",
+      "citation": "DPDP Rules 2025 r.8(3) and r.6(1)(e)",
+      "retain_until": "2028-06-10"
+    }
+  ],
+  "backups": {
+    "method": "expire_by_rotation",
+    "purge_by": "2027-09-12"
+  },
+  "sub_processors": [
+    {
+      "party_id": "sp:cloudhost.example",
+      "status": "completed",
+      "receipt_id": "rcpt_7f1c_cloudhost"
+    }
+  ],
+  "signature": "eyJhbGciOiJFZERTQSIsImtpZCI6InJmYzgwMzctdGVzdC1rZXkifQ..T_xBxpEdAu-f-asfdPZSYf3n7Oqo7UN50oh0AawQKgd2Ts84w0Q0-JpfegIO5LOHVDt5LQIcy6JCguZoF36oAA"
+}

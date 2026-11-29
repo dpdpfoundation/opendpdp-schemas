@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpdpfoundation.org/schemas/opendpdp/0.1/cm-consent-request.schema.json",
+  "title": "Consent-manager consent request",
+  "description": "Fiduciary to consent manager. Modelled on the RBI Account Aggregator flow as a precedent; the Board has not published a technical standard (Rule 4, First Schedule Part A item 9). Proposal.",
+  "type": "object",
+  "properties": {
+    "consent_request_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "fiduciary_id": {
+      "$ref": "common.schema.json#/$defs/party_id"
+    },
+    "cm_handle": {
+      "type": "string",
+      "minLength": 3
+    },
+    "principal_ref": {
+      "$ref": "common.schema.json#/$defs/principal_ref"
+    },
+    "notice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "notice_id",
+        "notice_hash",
+        "notice_url"
+      ],
+      "properties": {
+        "notice_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "notice_hash": {
+          "$ref": "common.schema.json#/$defs/sha256"
+        },
+        "notice_url": {
+          "$ref": "common.schema.json#/$defs/url"
+        }
+      }
+    },
+    "purposes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "purpose_id",
+          "personal_data"
+        ],
+        "properties": {
+          "purpose_id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "personal_data": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "valid_until": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          }
+        }
+      }
+    },
+    "notify_url": {
+      "$ref": "common.schema.json#/$defs/url"
+    }
+  },
+  "required": [
+    "consent_request_id",
+    "fiduciary_id",
+    "cm_handle",
+    "notice",
+    "purposes",
+    "notify_url"
+  ],
+  "additionalProperties": false
+}

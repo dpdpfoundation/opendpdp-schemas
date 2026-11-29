@@ -1,0 +1,33 @@
+{
+  "object": "breach_notification",
+  "opendpdp_version": "0.1",
+  "breach_id": "br_2027_0007",
+  "reported_by": {
+    "party_id": "dp:smsco.example",
+    "role": "processor"
+  },
+  "fiduciary_id": "df:acme-retail.example",
+  "became_aware_at": "2027-08-02T22:15:00+05:30",
+  "stage": "board_detailed_72h",
+  "board_due_at": "2027-08-05T22:15:00+05:30",
+  "description": {
+    "nature": "unauthorised access to SMS logs",
+    "extent": "12,400 principals (sample figure)",
+    "timing": "2027-08-01 to 2027-08-02",
+    "location": "sys_sms_gateway",
+    "likely_impact": "phishing risk"
+  },
+  "mitigation": [
+    "key rotated",
+    "logs access restricted"
+  ],
+  "person_responsible_findings": "under investigation",
+  "remedial_measures": [
+    "secret scanning in CI"
+  ],
+  "principal_intimation": {
+    "sent": true,
+    "sent_at": "2027-08-03T10:00:00+05:30",
+    "channel": "sms_and_email"
+  }
+}

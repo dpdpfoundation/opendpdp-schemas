@@ -1,0 +1,36 @@
+{
+  "opendpdp_version": "0.1",
+  "request_id": "drpp_h01d01",
+  "parent_request_id": "rr_01J9ZB4C2N",
+  "fiduciary_id": "df:acme-retail.example",
+  "processor_id": "dp:smsco.example",
+  "issued_at": "2027-06-10T09:30:00+05:30",
+  "expires_at": "2027-06-10T09:40:00+05:30",
+  "deadline_at": "2027-06-25T09:30:00+05:30",
+  "type": "retention_hold",
+  "legal_basis": "DPDP Rules 2025 r.8(3)",
+  "subject_identities": [
+    {
+      "type": "email",
+      "format": "sha256",
+      "value": "51ecf08f41e11169e42ebd0dd39177f0eda93ba24287728a03a7883641d42dff"
+    }
+  ],
+  "principal_ref": "pr_01J9Z6Q8T4K2",
+  "scope": {
+    "purposes": [
+      "pp_marketing_sms"
+    ],
+    "data_categories": [
+      "all"
+    ]
+  },
+  "cascade": true,
+  "status_callback_urls": [
+    "https://dsr.acme-retail.example/opendpdp/callbacks"
+  ],
+  "retention": {
+    "citation": "DPDP Rules 2025 r.8(3)",
+    "retain_until": "2028-06-10"
+  }
+}

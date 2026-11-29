@@ -1,0 +1,35 @@
+{
+  "object": "rights_request",
+  "opendpdp_version": "0.1",
+  "request_id": "rr_01J9ZB4C2N",
+  "fiduciary_id": "df:acme-retail.example",
+  "principal_ref": "pr_01J9Z6Q8T4K2",
+  "requested_by": {
+    "role": "self"
+  },
+  "type": "erasure",
+  "legal_basis": "DPDP Act s.12(3)",
+  "scope": {
+    "purposes": [
+      "all"
+    ],
+    "data_categories": [
+      "all"
+    ]
+  },
+  "verification": {
+    "level": "L1_otp",
+    "verified_at": "2027-06-10T09:29:10+05:30"
+  },
+  "channel": "web_form",
+  "received_at": "2027-06-10T09:28:55+05:30",
+  "target_due_at": "2027-07-10T09:28:55+05:30",
+  "status": "in_progress",
+  "propagations": [
+    "drpp_7f1c2b9e"
+  ],
+  "contact_shown": {
+    "role": "DPO",
+    "email": "dpo@acme-retail.example"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpdpfoundation.org/schemas/opendpdp/0.1/audit-event.schema.json",
+  "title": "Audit event",
+  "description": "Append-only, hash-chained audit event. event_hash = sha256 of the canonical JSON of the event without event_hash. Never stores raw identifiers. Retention: Rule 6(1)(e) logs for one year; Rule 8(3) minimum one year. Field names: Proposal.",
+  "type": "object",
+  "properties": {
+    "object": {
+      "const": "audit_event"
+    },
+    "opendpdp_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "event_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "party_id",
+        "kind"
+      ],
+      "properties": {
+        "party_id": {
+          "$ref": "common.schema.json#/$defs/party_id"
+        },
+        "kind": {
+          "enum": [
+            "system",
+            "user",
+            "api_client"
+          ]
+        }
+      }
+    },
+    "action": {
+      "type": "string",
+      "pattern": "^[a-z_]+(\\.[a-z_]+)+$"
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "principal_ref": {
+          "$ref": "common.schema.json#/$defs/principal_ref"
+        },
+        "artefact_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "grievance_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "breach_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        }
+      }
+    },
+    "before": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "after": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "payload_hash": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "prev_event_hash": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/sha256"
+        }
+      ]
+    },
+    "event_hash": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "retain_until": {
+      "$ref": "common.schema.json#/$defs/date"
+    }
+  },
+  "required": [
+    "object",
+    "event_id",
+    "at",
+    "actor",
+    "action",
+    "prev_event_hash"
+  ],
+  "additionalProperties": false
+}

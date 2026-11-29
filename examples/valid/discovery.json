@@ -1,0 +1,46 @@
+{
+  "opendpdp_versions": [
+    "0.1"
+  ],
+  "party_id": "dp:smsco.example",
+  "roles": [
+    "processor"
+  ],
+  "conformance_level": 2,
+  "api_base": "https://smsco.example/opendpdp/v0",
+  "auth": [
+    "mtls",
+    "oauth2_client_credentials"
+  ],
+  "token_url": "https://smsco.example/oauth/token",
+  "jwks_uri": "https://smsco.example/.well-known/opendpdp-jwks.json",
+  "signing_algs": [
+    "EdDSA",
+    "ES256"
+  ],
+  "supported_request_types": [
+    "erasure",
+    "correction",
+    "completion",
+    "update",
+    "consent_withdrawal_cease",
+    "purpose_expiry_erasure",
+    "access_inventory",
+    "retention_hold",
+    "retention_release"
+  ],
+  "supported_identities": [
+    {
+      "type": "email",
+      "format": "sha256"
+    },
+    {
+      "type": "customer_id",
+      "format": "raw"
+    }
+  ],
+  "sla_profile": "opendpdp-default/0.1",
+  "manual_channel": {
+    "email": "privacy-requests@smsco.example"
+  }
+}
